@@ -1,0 +1,10 @@
+LAGU KUSTOM (lagu favoritmu dari game apa pun yang kamu miliki)
+Taruh file .ogg / .mp3 / .wav di folder ini dengan NAMA persis seperti di bawah. File akan otomatis dipakai dan di-loop,
+mengalahkan lagu bawaan & paket gaya. Hapus file untuk kembali ke lagu bawaan.
+
+  menu            layar menu & pilih stage
+  prolog          Desa Akar Tua
+  stage_1 ... stage_6   Greenwood, Darkwood, Crystal Cavern, Corrupted Swamp, Last Sanctuary, The Abyss
+  boss_sentinel   pertarungan Tree Sentinel (prolog & ujung Stage 4)
+
+Contoh: stage_1.mp3 , boss_sentinel.ogg

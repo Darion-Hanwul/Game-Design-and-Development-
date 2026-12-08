@@ -1,0 +1,28 @@
+THE LAST FOREST — CATATAN AI (untuk laporan tugas)
+Teknik AI yang dipakai (kombinasi):
+
+1. FSM (Finite State Machine)
+   - enemy.gd: PATROL, ALERT, CHASE, WINDUP, ATTACK, RECOVER, RETREAT, HURT, SEARCH.
+   - tree_sentinel_boss.gd: INTRO, IDLE, TELEGRAPH, ATTACK, RECOVER, FLEE.
+2. BEHAVIOR TREE  (scripts/ai_lib.gd -> BTNode; dipakai sentinel_brain.gd)
+   Selector[ Sequence(bisa kabur? -> kabur), Sequence(pemain baru minum potion? -> hukum), serang biasa ].
+3. FUZZY LOGIC  (ai_lib.gd -> low/high/tri/sugeno; sentinel_brain.gd -> fuzzy_aggression)
+   Masukan: jarak ke pemain, HP boss, HP pemain. Keluaran: agresi 0..1 yang menentukan jeda antar serangan.
+   enemy.gd juga memakai skor ancaman fuzzy untuk memilih guard/dodge/hold.
+4. DECISION TREE  (ai_lib.gd -> DTNode; sentinel_brain.gd)
+   Dekat? -> pemain terlalu lama guard? -> "anti_guard" : "close".  Menengah? -> "mid" : "far".
+5. RULE-BASED SYSTEM  (ai_lib.gd -> RuleBase; sentinel_brain.gd)
+   IF pemain spam dash THEN naikkan bobot horse_stomp/sweep.  IF pemain menjauh lama THEN gallop_charge.
+   IF pemain menempel lama THEN horse_stomp.  IF boss HP < 40% THEN combo lebih sering.
+6. PROCEDURAL CONTENT GENERATION  (scripts/arena_gen.gd)
+   Arena boss di ujung Stage 4 dibuat acak tiap dimuat: platform terjangkau, koin & potion otomatis.
+   (enemy.gd juga memberi variasi perilaku acak per musuh: procedural_bias.)
+
+Tingkat kesulitan (GameState.difficulty): EASY, NORMAL, HARD, EXTREME, RAKA MUST DIE
+ - damage musuh: x0.7 / x1.0 / x1.45 / x2.0 / x3.2  (diterapkan di player.take_damage)
+ - kecerdasan (GameState.ai_skill): deteksi lebih jauh, kejar lebih cepat, jeda & aba-aba serangan lebih singkat,
+   lebih sering menghindar (enemy.gd) dan otak Tree Sentinel bereaksi lebih cepat (sentinel_brain.gd).
+
+7. Musuh jarak jauh (archer & mage) di enemy.gd — FSM + kiting:
+   CHASE memakai _do_ranged(): menjaga jarak ideal (mundur bila didekati, maju bila terlalu jauh, strafe di tengah),
+   lalu WINDUP -> ATTACK menembak. Kesulitan menambah jarak aman, kecepatan mundur, dan tembakan kedua.
